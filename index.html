@@ -230,6 +230,11 @@
       @media (max-width:520px){ .hero-call-card{ flex-direction:column; align-items:flex-start; } }
       .hero-media{ position:relative; }
       .hero-media img{ border-radius:22px; box-shadow:var(--shadow); aspect-ratio:1200/628; object-fit:cover; width:100%; }
+      /* Phone: frame the hero photo 4:3 instead of a tall crop — the crop window
+         keeps both the technician (left-center) and the unit he's testing (right) in frame. */
+      @media (max-width:920px){
+        .hero-media img{ aspect-ratio:4/3; object-position:62% 50%; }
+      }
       .float-card{
         position:absolute; left:-14px; bottom:22px; background:var(--surface); border:1px solid var(--line);
         border-radius:14px; box-shadow:var(--shadow); padding:13px 16px; max-width:290px;
@@ -442,6 +447,13 @@
       .features-grid{ display:grid; grid-template-columns:1fr 1fr; gap:52px; align-items:start; }
       @media (max-width:920px){ .features-grid{ grid-template-columns:1fr; gap:30px; } }
       .features-grid img{ border-radius:22px; box-shadow:var(--shadow); width:100%; aspect-ratio:1024/683; object-fit:cover; }
+      /* Phone: compact 4:3 landscape frame for the condenser photo. height:auto +
+         the fixed 4/3 aspect-ratio stop the tall portrait stretch seen on phones;
+         the 60% crop window keeps both the fan grille and the technician's
+         full face in frame. */
+      @media (max-width:920px){
+        .features-grid img{ width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:60% 50%; }
+      }
       .feat-list{ display:grid; gap:6px; }
       .feat{ display:flex; gap:15px; padding:15px 14px; border-radius:14px; }
       .feat:hover{ background:var(--surface); }
